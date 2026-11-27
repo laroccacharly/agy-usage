@@ -60,11 +60,11 @@ function lowestGemini(windows) {
   return lowest
 }
 
-// "G 93%"; stacked as "G" over "93" on a vertical bar, which is too narrow for the line.
+// "93%" beside the Antigravity glyph; "93" under it on a vertical bar, which is too narrow for the sign.
 function barLabel(report, vertical) {
   var lowest = report ? lowestGemini(report.windows) : -1
-  var value = lowest < 0 ? "--" : String(Math.round(lowest))
-  return vertical ? "G\n" + value : "G " + value + (lowest < 0 ? "" : "%")
+  if (lowest < 0) return "--"
+  return String(Math.round(lowest)) + (vertical ? "" : "%")
 }
 
 // "critical" below `critical` percent, "warn" below `warn`, else "ok".

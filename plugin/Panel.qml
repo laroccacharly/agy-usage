@@ -56,17 +56,45 @@ Panel {
     function status(): string { return Model.tooltip(usage.report, usage.unreachable, Date.now()) }
   }
 
+  // The button keeps the click, hover, tooltip and dimming; its own label is hidden so the glyph can sit beside the number.
   WidgetButton {
     id: button
     anchors.fill: parent
     bar: root.bar
-    text: Model.barLabel(usage.report, root.bar ? root.bar.vertical : false)
+    text: Model.barLabel(usage.report, button.vertical)
+    labelVisible: false
+    fixedWidth: button.vertical ? -1 : barContent.implicitWidth + button.scaledHorizontalMargin * 2
+    fixedHeight: button.vertical ? barContent.implicitHeight + button.scaledVerticalPadding * 2 : -1
     foreground: root.levelColor(usage.level, root.bar ? root.bar.barForeground : Color.foreground)
     dimmed: !usage.healthy
     tooltipText: Model.tooltip(usage.report, usage.unreachable, usage.now)
     onPressed: function(buttonCode) {
       if (buttonCode === Qt.RightButton) usage.refresh()
       else root.toggle()
+    }
+
+    Grid {
+      id: barContent
+      anchors.centerIn: parent
+      columns: button.vertical ? 1 : 2
+      spacing: Style.spaceReal(button.vertical ? 3 : 5)
+      horizontalItemAlignment: Grid.AlignHCenter
+      verticalItemAlignment: Grid.AlignVCenter
+      scale: button.pressScale
+
+      AntigravityGlyph {
+        size: Style.bar.iconSize
+        color: button.foreground
+      }
+
+      Text {
+        text: button.text
+        color: button.foreground
+        font.family: button.fontFamily
+        font.pixelSize: button.fontSize
+        renderType: Text.NativeRendering
+        horizontalAlignment: Text.AlignHCenter
+      }
     }
   }
 

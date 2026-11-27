@@ -49,9 +49,9 @@ const answer = JSON.stringify({
 test("reads the server's report and labels the bar with the lowest Gemini window", () => {
   const report = model.parseReport(answer)
   expect(report?.error).toEqual({ tag: "AgyNotSignedIn", message: "sign in" })
-  expect(model.barLabel(report, false)).toBe("G 18%")
-  expect(model.barLabel(report, true)).toBe("G\n18")
-  expect(model.barLabel(null, false)).toBe("G --")
+  expect(model.barLabel(report, false)).toBe("18%")
+  expect(model.barLabel(report, true)).toBe("18")
+  expect(model.barLabel(null, false)).toBe("--")
   expect(model.parseReport("not json")).toBeNull()
 })
 
