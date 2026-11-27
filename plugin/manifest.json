@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "agy-usage",
+  "name": "Antigravity usage",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Google Antigravity quota in the Omarchy bar, read from the agy-usage server.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Antigravity usage",
+    "description": "The lowest Gemini quota left in the bar; every 5-hour and weekly window, with its reset time, in the popup.",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "refreshIntervalSec": 60,
+      "warnPercent": 20,
+      "criticalPercent": 5
+    },
+    "schema": [
+      {
+        "key": "refreshIntervalSec",
+        "type": "integer",
+        "label": "Display refresh interval (seconds)",
+        "description": "How often the widget reads the server's cache. agy itself runs every 10 minutes, whatever this is.",
+        "min": 10,
+        "max": 3600,
+        "step": 10,
+        "defaultValue": 60
+      },
+      {
+        "key": "warnPercent",
+        "type": "integer",
+        "label": "Warn below (%)",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "defaultValue": 20
+      },
+      {
+        "key": "criticalPercent",
+        "type": "integer",
+        "label": "Critical below (%)",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "defaultValue": 5
+      }
+    ]
+  }
+}
