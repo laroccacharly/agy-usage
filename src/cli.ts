@@ -26,14 +26,12 @@ const serveCommand = Command.make("serve", {}, () => serve(defaultServerConfig()
   Command.withDescription("Poll `agy -p /usage` and serve the quota on a Unix socket; run it with `service install`")
 )
 
-// The user manager's PATH rarely holds agy (e.g. a mise install), so the unit gets the PATH of the shell that installs it.
 const service = serviceCommand({
   name: "agy-usage",
   description: "agy-usage: Google Antigravity quota for the Omarchy bar",
   script: cliScript,
   args: ["serve"],
   restart: "on-failure",
-  environment: { PATH: process.env["PATH"] ?? "/usr/bin" },
 })
 
 export const agyUsageCommand = Command.make("agy-usage", { refresh }, printUsage).pipe(
