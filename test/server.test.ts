@@ -48,7 +48,6 @@ const cacheJson = (ago: Duration.Input | "invalid") => {
 }
 
 interface Server {
-  readonly config: ServerConfig
   readonly dir: string
   readonly socket: string
   readonly cacheFile: string
@@ -120,7 +119,6 @@ const startServer = async (mode: Mode, cache?: string) => {
   const fiber = Effect.runFork(Layer.launch(usageServer(config)).pipe(Effect.provide(BunServices.layer)))
   await waitFor(async () => (await fetch("http://agy-usage/usage", { unix: config.socket })).ok)
   const server: Server = {
-    config,
     dir,
     socket: config.socket,
     cacheFile,
@@ -215,15 +213,6 @@ test("ignores a cache with an unreadable time and runs agy at once", async () =>
 })
 
 // Async, as the server it asks runs in this process.
-test("a second server on the same socket fails and leaves the first serving", async () => {
-  const server = await startServer("ok")
-  await waitFor(async () => (await server.get()).checkedAt !== null)
-  const error = await Effect.runPromise(Effect.flip(Layer.launch(usageServer(server.config)).pipe(Effect.provide(BunServices.layer))))
-  expect(error._tag).toBe("ServerAlreadyRunning")
-  expect((await server.get()).windows).toHaveLength(4)
-  expect(server.runs()).toBe(1)
-})
-
 const runCli = async (runtimeDir: string, args: ReadonlyArray<string> = []) => {
   const child = Bun.spawn(["bun", join(import.meta.dir, "..", "src", "main.ts"), ...args], { env: { ...process.env, XDG_RUNTIME_DIR: runtimeDir }, stdout: "pipe", stderr: "pipe" })
   const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited])

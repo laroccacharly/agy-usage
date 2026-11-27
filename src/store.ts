@@ -47,8 +47,6 @@ export const layer = (config: ServerConfig) =>
             if (!isDue(current, now, minGap)) {
               return toReport(current)
             }
-            // Recorded before agy starts, so a server killed mid-run still keeps to the gap after a restart.
-            yield* persist(config, toCache(current, now))
             const { next, finishedAt } = yield* runAgy(config, current)
             yield* persist(config, toCache(next, finishedAt))
             yield* Ref.set(state, next)

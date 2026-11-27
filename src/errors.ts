@@ -19,18 +19,6 @@ export class AgyUsageFailed extends Schema.TaggedError<AgyUsageFailed, { readonl
 export const UsageError = Schema.Union([AgyNotInstalled, AgyNotSignedIn, AgyUsageTimedOut, AgyUsageUnparsable, AgyUsageFailed])
 export type UsageError = typeof UsageError.Type
 
-export class ServerAlreadyRunning extends Schema.TaggedError<ServerAlreadyRunning, { readonly brand: unique symbol }>()("ServerAlreadyRunning", failure) {
-  get [CliError.userMessage]() {
-    return this.message
-  }
-}
-
-export class InstanceLockFailed extends Schema.TaggedError<InstanceLockFailed, { readonly brand: unique symbol }>()("InstanceLockFailed", failure) {
-  get [CliError.userMessage]() {
-    return this.message
-  }
-}
-
 export class ServerNotRunning extends Schema.TaggedError<ServerNotRunning, { readonly brand: unique symbol }>()("ServerNotRunning", failure) {
   get [CliError.userMessage]() {
     return this.message

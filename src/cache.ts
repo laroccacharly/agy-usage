@@ -27,14 +27,12 @@ export const readCache = Effect.fnUntraced(function* readCache(path: string) {
   )
 })
 
-// Written to a temporary file first, so a crash never leaves half a cache behind; readable by this user only, like the socket.
+// Written to a temporary file first, so a crash never leaves half a cache behind.
 export const writeCache = Effect.fnUntraced(function* writeCache(path: string, cache: CacheFile) {
   const fs = yield* FileSystem.FileSystem
   const json = yield* Schema.encodeEffect(CacheJson)(cache)
   const temporary = `${path}.tmp`
-  yield* fs.makeDirectory(dirname(path), { recursive: true, mode: 0o700 })
-  yield* fs.writeFileString(temporary, json, { mode: 0o600 })
-  // The mode above only applies to a new file, and a crash may have left the temporary one behind.
-  yield* fs.chmod(temporary, 0o600)
+  yield* fs.makeDirectory(dirname(path), { recursive: true })
+  yield* fs.writeFileString(temporary, json)
   yield* fs.rename(temporary, path)
 })
